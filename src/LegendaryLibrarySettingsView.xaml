@@ -6,7 +6,7 @@
              xmlns:local="clr-namespace:LegendaryLibraryNS"
              xmlns:pcmd="clr-namespace:Playnite.Commands"
              xmlns:common="clr-namespace:CommonPlugin"
-             xmlns:system="clr-namespace:System"
+             xmlns:system="clr-namespace:System" d:DataContext="{d:DesignInstance Type=local:LegendaryLibrarySettingsViewModel}"
              mc:Ignorable="d" Name="LegendarySettingsUC"
              d:DesignHeight="578" d:DesignWidth="600"
              Loaded="LegendarySettingsUC_Loaded">
@@ -282,6 +282,17 @@
                                 Click="ChooseLauncherBtn_Click" Grid.Row="0" Grid.Column="2"
                                 ToolTip="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteSelectFileTooltip}}"
                                 VerticalAlignment="Center" />
+                        <TextBlock
+                            Text="{common:Localize Key={x:Static system:LOC.CommonLauncherConfigPath},Args='launcherName=Legendary'}"
+                            Margin="0,0,0,8" VerticalAlignment="Center" HorizontalAlignment="Left" Grid.Column="0" Grid.Row="1">
+                        </TextBlock>
+                        <TextBox Text="{Binding Settings.LauncherConfigPath, UpdateSourceTrigger=PropertyChanged}"
+                                 x:Name="SelectedLauncherConfigPathTxt"
+                                 VerticalAlignment="Center" Grid.Column="1" Grid.Row="1" Margin="8,0,0,8"  />
+                        <Button Name="ChooseLauncherConfigPathBtn" Grid.Column="2" Grid.Row="1"
+                                Margin="8,0,0,8" Content="&#xec5b;" FontFamily="{DynamicResource FontIcoFont}"
+                                ToolTip="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteSelectDirectoryTooltip}}"
+                                VerticalAlignment="Center" Click="ChooseLauncherConfigPathBtn_Click" />
                     </Grid>
                     <StackPanel Orientation="Horizontal" Margin="0">
                         <TextBlock Text="{common:Localize Key={x:Static system:LOC.LegendaryLauncherUpdateSource}}"
@@ -338,17 +349,20 @@
                             <RowDefinition />
                             <RowDefinition />
                             <RowDefinition />
+                            <RowDefinition />
                         </Grid.RowDefinitions>
                         <TextBlock Text="{common:Localize Key={x:Static system:LOC.CommonPlayniteVersion}}"
                                    Grid.Column="0" Grid.Row="0"
                                    Margin="0,0,8,8" VerticalAlignment="Center" />
                         <TextBox x:Name="PlayniteVersionTxt" Grid.Column="1" Grid.Row="0" Margin="0,0,0,8"
                                  VerticalAlignment="Center" IsReadOnly="True" HorizontalAlignment="Left" />
+                        
                         <TextBlock Text="{common:Localize Key={x:Static system:LOC.CommonPluginVersion}}"
                                    Grid.Column="0" Grid.Row="1"
                                    Margin="0,0,10,8" VerticalAlignment="Center" />
                         <TextBox x:Name="PluginVersionTxt" Grid.Column="1" Grid.Row="1" Margin="0,0,0,8"
                                  VerticalAlignment="Center" IsReadOnly="True" HorizontalAlignment="Left" />
+                        
                         <TextBlock
                             Text="{common:Localize Key={x:Static system:LOC.CommonLauncherVersion},Args='launcherName=Legendary'}"
                             Grid.Column="0" Grid.Row="2"
@@ -360,6 +374,7 @@
                                 VerticalAlignment="Center"
                                 Content="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteCheckForUpdates}}"
                                 Click="CheckForLauncherUpdatesBtn_Click" />
+                        
                         <TextBlock
                             Text="{common:Localize Key={x:Static system:LOC.CommonLauncherBinary},Args='launcherName=Legendary'}"
                             Grid.Column="0" Grid.Row="3"
@@ -370,29 +385,43 @@
                                 Content="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteOpen}}"
                                 VerticalAlignment="Center" Click="OpenLauncherBinaryBtn_Click" Grid.Column="2"
                                 Grid.Row="3" />
+
+                        <TextBlock
+                            Text="{common:Localize Key={x:Static system:LOC.CommonLauncherConfigPath},Args='launcherName=Legendary'}"
+                            Grid.Column="0" Grid.Row="4"
+                            Margin="0,0,10,5" VerticalAlignment="Center" />
+                        <TextBox x:Name="LauncherConfigPathTxt" VerticalAlignment="Center" IsReadOnly="True" Grid.Column="1"
+                                 Grid.Row="4" Margin="0,0,0,8" />
+                        <Button x:Name="OpenLauncherConfigPathBtn" Margin="10,0,0,8"
+                                Content="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteOpen}}"
+                                VerticalAlignment="Center" Grid.Column="2" Grid.Row="4" Click="OpenNileConfigPathBtn_Click"/>
+                        
                         <TextBlock Text="{common:Localize Key={x:Static system:LOC.CommonGamesInstallationPath}}"
-                                   Grid.Row="4" Grid.Column="0"
+                                   Grid.Row="5" Grid.Column="0"
                                    Margin="0,0,10,8" VerticalAlignment="Center" />
                         <TextBox x:Name="GamesInstallationPathTxt" Margin="0,0,0,8" VerticalAlignment="Center"
-                                 IsReadOnly="True" Grid.Column="1" Grid.Row="4" />
+                                 IsReadOnly="True" Grid.Column="1" Grid.Row="5" />
                         <Button x:Name="OpenGamesInstallationPathBtn" Margin="10,0,0,8"
                                 Content="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteOpen}}"
                                 VerticalAlignment="Center" Click="OpenGamesInstallationPathBtn_Click" Grid.Column="2"
-                                Grid.Row="4" />
-                        <TextBlock VerticalAlignment="Center" Grid.Column="0" Grid.Row="5" Margin="0,0,10,8"
+                                Grid.Row="5" />
+                        
+                        <TextBlock VerticalAlignment="Center" Grid.Column="0" Grid.Row="6" Margin="0,0,10,8"
                                    Text="{common:Localize Key={x:Static system:LOC.CommonLogFilesPath}}" />
                         <TextBox x:Name="LogFilesPathTxt" Margin="0,0,0,8" VerticalAlignment="Center" IsReadOnly="True"
-                                 Grid.Column="1" Grid.Row="5" />
+                                 Grid.Column="1" Grid.Row="6" />
                         <Button x:Name="OpenLogFilesPathBtn" Margin="10,0,0,8"
                                 Content="{common:Localize Key={x:Static system:LOC.ThirdPartyPlayniteOpen}}"
-                                VerticalAlignment="Center" Grid.Column="2" Grid.Row="5"
+                                VerticalAlignment="Center" Grid.Column="2" Grid.Row="6"
                                 Click="OpenLogFilesPathBtn_Click" />
-                        <Button Margin="0,15,8,8" Grid.Column="0" Grid.Row="6" Name="CopyRawDataBtn"
+                        
+                        <Button Margin="0,15,8,8" Grid.Column="0" Grid.Row="7" Name="CopyRawDataBtn"
                                 Click="CopyRawDataBtn_Click"
                                 Grid.ColumnSpan="2" HorizontalAlignment="Left"
                                 Content="{common:Localize Key={x:Static system:LOC.CommonCopyRawDataToClipboard}}" />
+                        
                         <TextBlock VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Grid.Column="0"
-                                   Grid.Row="7" Margin="0,8,0,0">
+                                   Grid.Row="8" Margin="0,8,0,0">
                             <Hyperlink
                                 NavigateUri="https://github.com/hawkeye116477/playnite-legendary-plugin/wiki/troubleshooting"
                                 Command="{x:Static pcmd:GlobalCommands.NavigateUrlCommand}"
@@ -401,8 +430,9 @@
                                     Text="{common:Localize Key={x:Static system:LOC.ThirdPartyEpicTroubleShootingIssues}}" />
                             </Hyperlink>
                         </TextBlock>
+                        
                         <TextBlock VerticalAlignment="Center" RenderTransformOrigin="0.5,0.5" Grid.Column="0"
-                                   Grid.Row="8" Margin="0,8,0,0">
+                                   Grid.Row="9" Margin="0,8,0,0">
                             <Hyperlink
                                 Name="ReportBugHyp"
                                 Command="{x:Static pcmd:GlobalCommands.NavigateUrlCommand}"

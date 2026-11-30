@@ -229,12 +229,12 @@ namespace LegendaryLibraryNS
                 {
                     CheckForLauncherUpdatesBtn.IsEnabled = false;
                 }
+                LauncherConfigPathTxt.Text = troubleshootingInformation.ConfigPath;
             }
             else
             {
                 troubleshootingInformation.LauncherVersion = "Not%20installed";
-                LauncherVersionTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
-                LauncherBinaryTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
+                LauncherVersionTxt.Text = LauncherBinaryTxt.Text = LauncherConfigPathTxt.Text = LocalizationManager.Instance.GetString(LOC.CommonLauncherNotInstalled);
                 CheckForLauncherUpdatesBtn.IsEnabled = false;
                 OpenLauncherBinaryBtn.IsEnabled = false;
             }
@@ -799,6 +799,27 @@ namespace LegendaryLibraryNS
         private void EpicConnectAccountChk_Checked(object sender, RoutedEventArgs e)
         {
             UpdateAuthStatus();
+        }
+
+        private void ChooseLauncherConfigPathBtn_Click(object sender, RoutedEventArgs e)
+        {
+            var folder = playniteAPI.Dialogs.SelectFolder(Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData)));
+            if (folder != "")
+            {
+                SelectedLauncherConfigPathTxt.Text = folder;
+            }
+        }
+
+        private void OpenNileConfigPathBtn_Click(object sender, RoutedEventArgs e)
+        {
+            if (Directory.Exists(troubleshootingInformation.ConfigPath))
+            {
+                ProcessStarter.StartProcess(troubleshootingInformation.ConfigPath);
+            }
+            else
+            {
+                playniteAPI.Dialogs.ShowErrorMessage(LocalizationManager.Instance.GetString(LOC.CommonPathNotExistsError));
+            }
         }
     }
 }

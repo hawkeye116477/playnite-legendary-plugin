@@ -13,6 +13,7 @@
     <FileAlignment>512</FileAlignment>
     <Deterministic>true</Deterministic>
     <TargetFrameworkProfile />
+    <LangVersion>9.0</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
     <DebugSymbols>true</DebugSymbols>
@@ -22,7 +23,6 @@
     <DefineConstants>DEBUG;TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <LangVersion>8.0</LangVersion>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
     <DebugType>pdbonly</DebugType>
@@ -31,8 +31,6 @@
     <DefineConstants>TRACE</DefineConstants>
     <ErrorReport>prompt</ErrorReport>
     <WarningLevel>4</WarningLevel>
-    <LangVersion>8.0</LangVersion>
-    <DebugSymbols>true</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
     <Reference Include="PresentationCore" />
@@ -159,6 +157,9 @@
     <Compile Include="..\third_party\playnite-common-plugin\src\NumericInput.xaml.cs">
       <Link>Shared\NumericInput.xaml.cs</Link>
       <DependentUpon>NumericInput.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="..\third_party\playnite-common-plugin\src\ProcessStarterExtensions.cs">
+      <Link>Shared\ProcessStarterExtensions.cs</Link>
     </Compile>
     <Compile Include="..\third_party\playnite-common-plugin\src\RelativePath.cs">
       <Link>Shared\RelativePath.cs</Link>

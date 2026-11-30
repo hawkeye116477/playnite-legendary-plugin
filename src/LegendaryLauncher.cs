@@ -68,6 +68,36 @@ namespace LegendaryLibraryNS
         {
             get
             {
+                var pluginDataPath = LegendaryLibrary.Instance.GetPluginUserDataPath();
+                var savedSettings = LegendaryLibrary.GetSettings();
+                var logger = LogManager.GetLogger();
+                if (savedSettings != null)
+                {
+                    var savedConfigPath = savedSettings.LauncherConfigPath;
+                    if (!savedConfigPath.IsNullOrWhiteSpace())
+                    {
+                        var playniteDirectoryVariable = ExpandableVariables.PlayniteDirectory;
+                        if (savedConfigPath.Contains(playniteDirectoryVariable))
+                        {
+                            var playniteAPI = API.Instance;
+                            savedConfigPath = savedConfigPath.Replace(playniteDirectoryVariable, playniteAPI.Paths.ApplicationPath);
+                        }
+                        var pluginDataDirVariable = "{PluginDataDir}";
+                        if (savedConfigPath.Contains(pluginDataDirVariable))
+                        {
+                            savedConfigPath = savedConfigPath.Replace(pluginDataDirVariable, pluginDataPath);
+                        }
+                        try
+                        {
+                            Directory.CreateDirectory(savedConfigPath);
+                            return savedConfigPath;
+                        }
+                        catch (Exception ex)
+                        {
+                            logger.Warn(ex, $"Invalid config path at settings: {savedConfigPath}");
+                        }
+                    }
+                }
                 var legendaryConfigPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config",
                     "legendary");
                 var heroicLegendaryConfigPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "heroic",
