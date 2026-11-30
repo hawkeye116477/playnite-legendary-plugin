@@ -229,7 +229,7 @@ namespace LegendaryLibraryNS
                 {
                     CheckForLauncherUpdatesBtn.IsEnabled = false;
                 }
-                LauncherConfigPathTxt.Text = troubleshootingInformation.ConfigPath;
+                LauncherConfigPathTxt.Text = troubleshootingInformation.LauncherConfigPath;
             }
             else
             {
@@ -812,9 +812,9 @@ namespace LegendaryLibraryNS
 
         private void OpenNileConfigPathBtn_Click(object sender, RoutedEventArgs e)
         {
-            if (Directory.Exists(troubleshootingInformation.ConfigPath))
+            if (Directory.Exists(troubleshootingInformation.LauncherConfigPath))
             {
-                ProcessStarter.StartProcess(troubleshootingInformation.ConfigPath);
+                ProcessStarter.StartProcess(troubleshootingInformation.LauncherConfigPath);
             }
             else
             {

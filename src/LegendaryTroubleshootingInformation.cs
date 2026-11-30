@@ -28,6 +28,6 @@ namespace LegendaryLibraryNS
         public string LauncherVersion { get; set; } = "";
         public string LauncherBinary => LegendaryLauncher.ClientExecPath;
         public string GamesInstallationPath => LegendaryLauncher.GamesInstallationPath;
-        public string ConfigPath => LegendaryLauncher.ConfigPath;
+        public string LauncherConfigPath => LegendaryLauncher.ConfigPath;
     }
 }
