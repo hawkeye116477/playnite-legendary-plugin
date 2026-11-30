@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Net.Http;
-using System.Reflection;
-using System.Text.RegularExpressions;
-using System.Threading.Tasks;
-using System.Windows;
-using CliWrap;
+﻿using CliWrap;
 using CliWrap.Buffered;
 using CommonPlugin;
 using LegendaryLibraryNS.Models;
@@ -18,6 +9,16 @@ using Playnite.Common;
 using Playnite.SDK;
 using Playnite.SDK.Data;
 using SIL.Secrets;
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.IO;
+using System.Linq;
+using System.Net.Http;
+using System.Reflection;
+using System.Text.RegularExpressions;
+using System.Threading.Tasks;
+using System.Windows;
 
 namespace LegendaryLibraryNS
 {
@@ -352,7 +353,12 @@ namespace LegendaryLibraryNS
         {
             if (!ClientExecPath.IsNullOrEmpty())
             {
-                ProcessStarter.StartProcess("cmd", $"/K \"{ClientExecPath}\" -h", Path.GetDirectoryName(ClientExecPath));
+                var cmd = new ProcessStartInfo
+                {
+                    FileName = "cmd",
+                    Arguments = $"/K \"{ClientExecPath}\" -h"
+                };
+                ProcessStarterExtensions.StartProcess(cmd, GetDefaultEnvironmentVariables());
             }
         }
 
