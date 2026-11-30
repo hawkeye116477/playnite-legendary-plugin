@@ -1,5 +1,13 @@
 AddonId: LegendaryLibrary
 Packages:
+  - Version: 1.18.0
+    RequiredApiVersion: 6.19.0
+    ReleaseDate: 2026-11-30
+    PackageUrl: https://github.com/hawkeye116477/playnite-legendary-plugin/releases/download/1.18.0/LegendaryLibrary_1_18_0.pext
+    Changelog:
+      - Added possibility to change Legendary launcher config path at settings, which
+        override LEGENDARY_CONFIG_PATH variable
+      - New default Legendary launcher config path is now "{PluginDataDir}/legendary_config"
   - Version: 1.17.2
     RequiredApiVersion: 6.14.0
     ReleaseDate: 2026-11-21
