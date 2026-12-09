@@ -31,7 +31,6 @@ legendary-required-install-of-third-party-launcher =
        *[other] 次のゲームを使用するには { $thirdPartyLauncherName } のインストールが必要です：{ $gameTitle }。Plugin settings => Cloud and other services => { $thirdPartyLauncherName } => Activate games に移動してゲームを有効化し、その後 { $thirdPartyLauncherName } から直接インストールすることをおすすめします。
     }
 legendary-installing-prerequisites = 前提条件をインストール中（{ $prerequisiteName }）...
-legendary-authenticate-alternative-label = 別の方法で認証
 legendary-alternative-auth-instructions-first = 1. Web ブラウザーで Epic Games Store にログインします。
 legendary-alternative-auth-instructions-second = 2. 下の入力ボックスに表示されている認証コード URL に移動します。
 legendary-alternative-auth-instructions-third = 3. 下の入力ボックスに "authorizationCode" の値を貼り付け、"authenticate" ボタンをクリックします。

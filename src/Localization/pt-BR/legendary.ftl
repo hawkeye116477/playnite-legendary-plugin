@@ -25,7 +25,6 @@ legendary-required-install-via-third-party-launcher-error =
     }
 legendary-install-prerequisites = Instalar Pré-requisitos ({ $prerequisiteName })
 legendary-installing-prerequisites = Instalando pré-requisitos ({ $prerequisiteName })...
-legendary-authenticate-alternative-label = Método alternativo de autenticação
 legendary-alternative-auth-instructions-first = 1. Faça Login na Epic Games Store no seu navegador.
 legendary-alternative-auth-instructions-second = 2. Navegue à URL abaixo.
 legendary-alternative-auth-instructions-third = 3. Cole o valor de "authorizationCode" na caixa abaixo e clique no botão "Autenticar".

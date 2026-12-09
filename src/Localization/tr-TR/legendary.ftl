@@ -25,7 +25,6 @@ legendary-required-install-via-third-party-launcher-error =
     }
 legendary-install-prerequisites = Gerekenleri kur ({ $prerequisiteName })
 legendary-installing-prerequisites = Ön koşullar kuruluyor ({ $prerequisiteName })...
-legendary-authenticate-alternative-label = Alternatif yöntemi kullanarak kimlik doğrula
 legendary-alternative-auth-instructions-first = 1. Web tarayıcınızdan Epic Games Store üstüne giriş yapın.
 legendary-alternative-auth-instructions-second = 2. Aşağıdaki giriş kutusunda gösterilen kimlik doğrulama kodu adresine gidin.
 legendary-alternative-auth-instructions-third = 3. Aşağıdaki giriş kutusuna "yetki kodu" değerinizi yapıştırın ve "doğrula" düğmesine tıklayın.

@@ -31,7 +31,6 @@ legendary-required-install-of-third-party-launcher =
        *[other] Следующие игры требуют установки { $thirdPartyLauncherName }: { $gameTitle }. Рекомендуется перейти в настройки плагинов => Облако и другие сервисы => { $thirdPartyLauncherName } => Активировать игры, и затем установить их напрямую через { $thirdPartyLauncherName }.
     }
 legendary-installing-prerequisites = Установка предварительных требований ({ $prerequisiteName })...
-legendary-authenticate-alternative-label = Аутентификация с помощью альтернативного метода
 legendary-alternative-auth-instructions-first = 1. Войдите в магазин Epic Games в вашем браузере.
 legendary-alternative-auth-instructions-second = 2. Перейдите к коду аутентификации URL, который отображается в поле ввода ниже.
 legendary-alternative-auth-instructions-third = 3. Вставьте ваше значение "authorizationCode" в поле ввода ниже и нажмите на кнопку "authenticate".

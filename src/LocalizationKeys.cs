@@ -110,10 +110,6 @@ namespace System
         /// </summary>
         public const string LegendaryInstallingPrerequisites = "legendary-installing-prerequisites";
         /// <summary>
-        /// Authenticate using alternative method
-        /// </summary>
-        public const string LegendaryAuthenticateAlternativeLabel = "legendary-authenticate-alternative-label";
-        /// <summary>
         /// 1. Login to Epic Games Store in your web browser.
         /// </summary>
         public const string LegendaryAlternativeAuthInstructionsFirst = "legendary-alternative-auth-instructions-first";
@@ -153,6 +149,10 @@ namespace System
         /// Preferred CDN
         /// </summary>
         public const string LegendaryPreferredCdn = "legendary-preferred-cdn";
+        /// <summary>
+        /// Authenticate using alternative method
+        /// </summary>
+        public const string CommonAuthenticateAlternativeLabel = "common-authenticate-alternative-label";
         /// <summary>
         /// Sync game saves to the cloud
         /// </summary>

@@ -480,7 +480,7 @@ namespace LegendaryLibraryNS
             {
                 ShowMaximizeButton = false
             });
-            window.Title = LocalizationManager.Instance.GetString(LOC.LegendaryAuthenticateAlternativeLabel);
+            window.Title = LocalizationManager.Instance.GetString(LOC.CommonAuthenticateAlternativeLabel);
             window.Content = new LegendaryAlternativeAuthView();
             window.Owner = playniteAPI.Dialogs.GetCurrentAppWindow();
             window.SizeToContent = SizeToContent.Height;

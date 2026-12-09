@@ -31,7 +31,6 @@ legendary-required-install-of-third-party-launcher =
        *[other] 以下游戏需要安装 { $thirdPartyLauncherName }：{ $gameTitle }。建议转到插件设置 => 附加服务 => { $thirdPartyLauncherName } => 激活游戏，然后直接通过 { $thirdPartyLauncherName } 安装它们。
     }
 legendary-installing-prerequisites = 正在安装先决条件（{ $prerequisiteName }）……
-legendary-authenticate-alternative-label = 使用备用方法进行身份验证
 legendary-alternative-auth-instructions-first = 1. 在您的网页浏览器中登录 Epic Games Store。
 legendary-alternative-auth-instructions-second = 2. 导航到下面的输入框中显示的身份验证代码 URL。
 legendary-alternative-auth-instructions-third = 3. 将您的 “authorizationCode” 值粘贴到下面的输入框中，然后单击 “authenticate” 按钮。

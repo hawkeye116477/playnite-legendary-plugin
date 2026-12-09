@@ -31,7 +31,6 @@ legendary-required-install-of-third-party-launcher =
        *[other] Następujące gry wymagają instalacji { $thirdPartyLauncherName }: { $gameTitle }. Zalecane jest, by przejść do ustawień wtyczki => Chmura i inne usługi => { $thirdPartyLauncherName } => Aktywuj gry, a następnie zainstalować je bezpośrednio przez { $thirdPartyLauncherName }.
     }
 legendary-installing-prerequisites = Instalowanie składników wstępnie wymaganych ({ $prerequisiteName })...
-legendary-authenticate-alternative-label = Uwierzytelnij za pomocą alternatywnej metody
 legendary-alternative-auth-instructions-first = 1. Zaloguj się do Epic Games Store w swojej przeglądarce internetowej.
 legendary-alternative-auth-instructions-second = 2. Przejdź do adresu URL kodu uwierzytelniającego widocznego w poniższym polu.
 legendary-alternative-auth-instructions-third = 3. Wklej wartość „authorizationCode” w poniższym polu i kliknij przycisk „uwierzytelnij”.

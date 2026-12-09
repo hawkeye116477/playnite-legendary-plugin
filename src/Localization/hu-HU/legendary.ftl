@@ -9,7 +9,6 @@ legendary-games-activate-failure = Nem sikerült aktiválni a játékokat a(z) {
 legendary-activate-next-confirm = Szeretnéd aktiválni a következő játékot?
 legendary-star-wars-message = Az Erő legyen veled, padavan.
 legendary-import-third-party-launcher-games = A játékok importálásához szükséges a(z) { $thirdPartyLauncherName }
-legendary-authenticate-alternative-label = Hitelesítés alternatív módszerrel
 legendary-alternative-auth-instructions-first = 1. Jelentkezz be az Epic Games Store-ba a böngésződben.
 legendary-alternative-auth-instructions-second = 2. Nyissa meg a hitelesítési kód URL-jét, amely az alábbi beviteli mezőben látható.
 legendary-alternative-auth-instructions-third = 3. Illessze be az "authorizationCode” értékét az alábbi beviteli mezőbe, majd kattintson az "authenticate” gombra.

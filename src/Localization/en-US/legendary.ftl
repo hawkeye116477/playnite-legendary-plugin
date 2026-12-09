@@ -31,7 +31,6 @@ legendary-required-install-of-third-party-launcher =
        *[other] Following games require installation of { $thirdPartyLauncherName }: { $gameTitle }. It's recommended to go to Plugin settings => Cloud and other services => { $thirdPartyLauncherName } => Activate games, and then install them directly via { $thirdPartyLauncherName }.
     }
 legendary-installing-prerequisites = Installing prerequisites ({ $prerequisiteName })...
-legendary-authenticate-alternative-label = Authenticate using alternative method
 legendary-alternative-auth-instructions-first = 1. Login to Epic Games Store in your web browser.
 legendary-alternative-auth-instructions-second = 2. Navigate to authentication code URL, which is shown on the input box below.
 legendary-alternative-auth-instructions-third = 3. Paste your "authorizationCode" value in the input box below and click on the "authenticate" button.
