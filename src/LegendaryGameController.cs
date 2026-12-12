@@ -12,6 +12,7 @@ using CliWrap.Buffered;
 using CliWrap.EventStream;
 using CommonPlugin;
 using CommonPlugin.Enums;
+using CsvSwan;
 using LegendaryLibraryNS.Models;
 using LegendaryLibraryNS.Services;
 using Linguini.Shared.Types.Bundle;
@@ -754,27 +755,111 @@ namespace LegendaryLibraryNS
 
         public async Task<Dictionary<string, UpdateInfo>> CheckAllGamesUpdates()
         {
-            var appList = LegendaryLauncher.GetInstalledAppList();
-            var gamesToUpdate = new Dictionary<string, UpdateInfo>();
-            foreach (var game in appList.Where(item => !item.Value.Is_dlc).OrderBy(item => item.Value.Title))
+            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("updateinfocache");
+            var cacheInfoFile = Path.Combine(cacheInfoPath, "allInstalledGames" + ".tsv");
+            if (!Directory.Exists(cacheInfoPath))
             {
-                var gameID = game.Value.App_name;
-                var gameSettings = LegendaryGameSettingsView.LoadGameSettings(gameID);
-                var canUpdate = true;
-                if (gameSettings.DisableGameVersionCheck == true)
-                {
-                    canUpdate = false;
-                }
+                Directory.CreateDirectory(cacheInfoPath);
+            }
+            var correctJson = false;
+            var allGamesUpdatesInfo = new LegendaryCheckUpdatesInfo();
 
-                if (canUpdate)
+            var appList = LegendaryLauncher.GetInstalledAppList().Where(item => !item.Value.Is_dlc).OrderBy(item => item.Value.Title);
+            if (File.Exists(cacheInfoFile))
+            {
+                if (File.GetLastWriteTime(cacheInfoFile) < DateTime.Now.AddDays(-7))
                 {
-                    var legendaryUpdateController = new LegendaryUpdateController();
-                    var gameToUpdate = await legendaryUpdateController.CheckGameUpdates(game.Value.Title, gameID);
-                    if (gameToUpdate.Count > 0)
+                    File.Delete(cacheInfoFile);
+                }
+            }
+            if (File.Exists(cacheInfoFile))
+            {
+                var content = FileSystem.ReadFileAsStringSafe(cacheInfoFile);
+                if (!content.IsNullOrWhiteSpace())
+                {
+                    using Csv tsv = Csv.FromString(content, '\t', true);
+                    var checkUpdatesInfoTsv = tsv.Map<LegendaryCheckUpdatesInfo>().ToList();
+                    var cachedAppNames = new HashSet<string>(checkUpdatesInfoTsv.Select(i => i.App_name));
+                    if (checkUpdatesInfoTsv.Count > 0)
                     {
-                        foreach (var singleGame in gameToUpdate)
+                        correctJson = true;
+                        foreach (var game in appList)
                         {
-                            gamesToUpdate.Add(singleGame.Key, singleGame.Value);
+                            if (!cachedAppNames.Contains(game.Value.App_name))
+                            {
+                                correctJson = false;
+                            }
+                        }
+                    }
+                }
+            }
+
+            var newContent = "";
+            if (!correctJson)
+            {
+                var cmd = await Cli.Wrap(LegendaryLauncher.ClientExecPath)
+                                     .WithArguments(new[] { "list-installed", "--check-updates", "--tsv" })
+                                     .WithEnvironmentVariables(LegendaryLauncher.GetDefaultEnvironmentVariables())
+                                     .AddCommandToLog()
+                                     .WithValidation(CommandResultValidation.None)
+                                     .ExecuteBufferedAsync();
+                var errorMessage = cmd.StandardError;
+                if (cmd.ExitCode != 0 || errorMessage.Contains("ERROR") || errorMessage.Contains("CRITICAL") || errorMessage.Contains("Error"))
+                {
+                    if (!errorMessage.Contains("old manifest") && !errorMessage.Contains("EGL ProgramData"))
+                    {
+                        logger.Error("[Legendary]" + cmd.StandardError);
+                    } 
+                }
+                if (!cmd.StandardOutput.IsNullOrWhiteSpace())
+                {
+                    File.WriteAllText(cacheInfoFile, cmd.StandardOutput);
+                    correctJson = true;
+                    newContent = cmd.StandardOutput;
+                }
+            }
+
+            var gamesToUpdate = new Dictionary<string, UpdateInfo>();
+            if (correctJson)
+            {
+                if (newContent == "")
+                {
+                    newContent = FileSystem.ReadFileAsStringSafe(cacheInfoFile);
+                }
+                if (!newContent.IsNullOrWhiteSpace())
+                {
+                    using Csv tsv = Csv.FromString(newContent, '\t', true);
+                    var checkUpdatesInfoTsv = tsv.Map<LegendaryCheckUpdatesInfo>().ToList();
+                    foreach (var gameUpdateInfo in checkUpdatesInfoTsv)
+                    {
+                        if (gameUpdateInfo.Update_available == false)
+                        {
+                            continue;
+                        }
+                        var gameId = gameUpdateInfo.App_name;
+                        var gameSettings = LegendaryGameSettingsView.LoadGameSettings(gameId);
+                        var canUpdate = true;
+                        if (gameSettings.DisableGameVersionCheck == true)
+                        {
+                            canUpdate = false;
+                        }
+                        if (!canUpdate)
+                        {
+                            continue;
+                        }
+                        var resultUpdateSizes = await LegendaryLauncher.GetUpdateSizes(gameId);
+                        if (resultUpdateSizes.Download_size != 0)
+                        {
+                            var updateInfo = new UpdateInfo
+                            {
+                                Version = gameUpdateInfo.Available_version,
+                                Title = gameUpdateInfo.App_title,
+                                Download_size = resultUpdateSizes.Download_size,
+                                Disk_size = resultUpdateSizes.Disk_size,
+                                Install_path = gameUpdateInfo.Install_path,
+                                Old_version = gameUpdateInfo.Installed_version,
+                            };
+                            gamesToUpdate.Add(gameId, updateInfo);
                         }
                     }
                 }

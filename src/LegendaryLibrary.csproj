@@ -247,6 +247,7 @@
     <Compile Include="Models\GameSettings.cs" />
     <Compile Include="Models\Installed.cs" />
     <Compile Include="Models\LauncherVersion.cs" />
+    <Compile Include="Models\LegendaryCheckUpdatesInfo.cs" />
     <Compile Include="Models\LegendaryGameInfo.cs" />
     <Compile Include="Models\LegendaryMetadata.cs" />
     <Compile Include="Models\LegendarySDLInfo.cs" />
@@ -353,6 +354,9 @@
     </PackageReference>
     <PackageReference Include="CliWrap-net462">
       <Version>3.10.1</Version>
+    </PackageReference>
+    <PackageReference Include="CsvSwan">
+      <Version>1.0.4</Version>
     </PackageReference>
     <PackageReference Include="hawkeye116477.PasswordStore">
       <Version>1.0.0</Version>
