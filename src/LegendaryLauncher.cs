@@ -634,7 +634,7 @@ namespace LegendaryLibraryNS
                             playniteAPI.Dialogs.ShowErrorMessage(
                                 LocalizationManager.Instance.GetString(LOC.ThirdPartyPlayniteMetadataDownloadError,
                                     new Dictionary<string, IFluentType>
-                                        { ["var0"] = (FluentString)LocalizationManager.Instance.GetString(LOC.CommonCheckLog) }),
+                                    { ["var0"] = (FluentString)LocalizationManager.Instance.GetString(LOC.CommonCheckLog) }),
                                 installData.Title);
                         }
                     }
@@ -945,12 +945,27 @@ namespace LegendaryLibraryNS
         public static void ClearCache()
         {
             var logger = LogManager.GetLogger();
-            var cacheDirs = new List<string>
+            var cacheDir = Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache")
+            try
             {
-                Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache")
-            };
-            foreach (var cacheDir in cacheDirs)
+                if (Directory.Exists(cacheDir))
+                {
+                    Directory.Delete(cacheDir, true);
+                }
+            }
+            catch (Exception ex)
             {
+                logger.Error(ex, $"An error occured during removing {cacheDir} directory");
+            }
+        }
+
+        public static void ClearSpecificGamesCache(List<string> gameIds)
+        {
+            var logger = LogManager.GetLogger();
+
+            foreach (var gameId in gameIds)
+            {
+                var cacheDir = LegendaryLibrary.Instance.GetCachePath(gameId);
                 try
                 {
                     if (Directory.Exists(cacheDir))
@@ -961,38 +976,6 @@ namespace LegendaryLibraryNS
                 catch (Exception ex)
                 {
                     logger.Error(ex, $"An error occured during removing {cacheDir} directory");
-                }
-            }
-        }
-
-        public static void ClearSpecificGamesCache(List<string> gameIds)
-        {
-            var logger = LogManager.GetLogger();
-            var cacheDirs = new List<string>();
-
-            foreach (var gameId in gameIds)
-            {
-                cacheDirs.AddMissing(Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache", gameId));
-            }
-
-            foreach (var cacheDir in cacheDirs)
-            {
-                if (Directory.Exists(cacheDir))
-                {
-                    foreach (var file in Directory.EnumerateFiles(cacheDir, "*", SearchOption.AllDirectories))
-                    {
-                        try
-                        {
-                            if (gameIds.Any(gameId => file.Contains(gameId)))
-                            {
-                                File.Delete(file);
-                            }
-                        }
-                        catch (Exception ex)
-                        {
-                            logger.Error(ex, $"An error occured during removing {file} file");
-                        }
-                    }
                 }
             }
         }
@@ -1036,7 +1019,7 @@ namespace LegendaryLibraryNS
 
             return installedInfo;
         }
-        
+
         public static string GetUpdateSource()
         {
             return UpdateSources[LegendaryLibrary.GetSettings().LauncherUpdateRepo];
@@ -1112,7 +1095,7 @@ namespace LegendaryLibraryNS
                     var result = playniteAPI.Dialogs.ShowMessage(
                         LocalizationManager.Instance.GetString(LOC.CommonNewVersionAvailable,
                             new Dictionary<string, IFluentType>
-                                { ["appName"] = (FluentString)"Legendary Launcher", ["appVersion"] = (FluentString)newVersion }),
+                            { ["appName"] = (FluentString)"Legendary Launcher", ["appVersion"] = (FluentString)newVersion }),
                         LocalizationManager.Instance.GetString(LOC.ThirdPartyPlayniteUpdaterWindowTitle), MessageBoxImage.Information,
                         options);
                     if (result == options[0])
