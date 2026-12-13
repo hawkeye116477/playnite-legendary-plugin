@@ -153,7 +153,7 @@ namespace LegendaryLibraryNS
 
         internal async Task<List<GameMetadata>> GetLibraryGames(CancellationToken cancelToken)
         {
-            var cacheDir = GetCachePath("catalogcache");
+            var cacheDir = GetCachePath("catalog");
             var games = new List<GameMetadata>();
             var accountApi = new EpicAccountClient(PlayniteApi);
             var assets = await accountApi.GetLibraryItems();
@@ -313,7 +313,7 @@ namespace LegendaryLibraryNS
 
         public string GetCachePath(string dirName)
         {
-            return Path.Combine(GetPluginUserDataPath(), dirName);
+            return Path.Combine(GetPluginUserDataPath(), "cache", dirName);
         }
 
         public override IEnumerable<InstallController> GetInstallActions(GetInstallActionsArgs args)
@@ -1043,6 +1043,28 @@ namespace LegendaryLibraryNS
 
         private void MigrateOldLegendaryData()
         {
+            var cacheDirs = new List<string>
+            {
+                Path.Combine(GetPluginUserDataPath(), "catalogcache"),
+                Path.Combine(GetPluginUserDataPath(), "infocache"),
+                Path.Combine(GetPluginUserDataPath(), "sdlcache"),
+                Path.Combine(GetPluginUserDataPath(), "updateinfocache"),
+            };
+            foreach (var cacheDir in cacheDirs)
+            {
+                if (Directory.Exists(cacheDir))
+                {
+                    try
+                    {
+                        Directory.Delete(cacheDir, true);
+                    }
+                    catch (Exception ex)
+                    {
+                        logger.Debug(ex, "");
+                    }
+                }
+            }
+
             var pluginDataPath = LegendaryLibrary.Instance.GetPluginUserDataPath();
             var oldLegendaryConfigDir = Path.Combine(pluginDataPath, "legendary_config");
             var newLegendaryConfigDir = LegendaryLauncher.ConfigPath;

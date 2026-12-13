@@ -210,11 +210,6 @@ namespace LegendaryLibraryNS
             MaxWorkersNI.Value = settings.MaxWorkers.ToString();
             MaxSharedMemoryNI.Value = settings.MaxSharedMemory.ToString();
             UpdateSpaceInfo(installPath);
-            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("infocache");
-            if (!Directory.Exists(cacheInfoPath))
-            {
-                Directory.CreateDirectory(cacheInfoPath);
-            }
 
             await RefreshAll();
             if (settings.UnattendedInstall && MultiInstallData.First().downloadProperties.downloadAction == DownloadAction.Install)

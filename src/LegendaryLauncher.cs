@@ -401,8 +401,8 @@ namespace LegendaryLibraryNS
         public static async Task<UpdateInfo> GetUpdateSizes(string gameID)
         {
             var updateInfo = new UpdateInfo();
-            var cacheUpdateInfoPath = LegendaryLibrary.Instance.GetCachePath("updateinfocache");
-            var cacheUpdateInfoFile = Path.Combine(cacheUpdateInfoPath, gameID + ".json");
+            var cacheUpdateInfoPath = LegendaryLibrary.Instance.GetCachePath(gameID);
+            var cacheUpdateInfoFile = Path.Combine(cacheUpdateInfoPath, "updateInfo.json");
             if (File.Exists(cacheUpdateInfoFile))
             {
                 if (File.GetLastWriteTime(cacheUpdateInfoFile) < DateTime.Now.AddDays(-7))
@@ -550,8 +550,8 @@ namespace LegendaryLibraryNS
             var manifest = new LegendaryGameInfo.Rootobject();
             var playniteAPI = API.Instance;
             var logger = LogManager.GetLogger();
-            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("infocache");
-            var cacheInfoFile = Path.Combine(cacheInfoPath, gameID + ".json");
+            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath(gameID);
+            var cacheInfoFile = Path.Combine(cacheInfoPath, "info.json");
             if (!Directory.Exists(cacheInfoPath))
             {
                 Directory.CreateDirectory(cacheInfoPath);
@@ -702,13 +702,13 @@ namespace LegendaryLibraryNS
 
             if (manifest.Manifest != null && manifest.Manifest.Install_tags.Count > 1)
             {
-                var cacheSDLPath = LegendaryLibrary.Instance.GetCachePath("sdlcache");
+                var cacheSDLPath = LegendaryLibrary.Instance.GetCachePath(installData.gameID);
                 if (!Directory.Exists(cacheSDLPath))
                 {
                     Directory.CreateDirectory(cacheSDLPath);
                 }
 
-                var cacheSDLFile = Path.Combine(cacheSDLPath, installData.gameID + ".json");
+                var cacheSDLFile = Path.Combine(cacheSDLPath, "sdl.json");
                 string content = null;
                 if (File.Exists(cacheSDLFile))
                 {
@@ -858,13 +858,13 @@ namespace LegendaryLibraryNS
                 return newVersionInfoContent;
             }
 
-            var cacheVersionPath = LegendaryLibrary.Instance.GetCachePath("infocache");
+            var cacheVersionPath = LegendaryLibrary.Instance.GetCachePath("legendary");
             if (!Directory.Exists(cacheVersionPath))
             {
                 Directory.CreateDirectory(cacheVersionPath);
             }
 
-            var cacheVersionFile = Path.Combine(cacheVersionPath, "legendaryVersion.json");
+            var cacheVersionFile = Path.Combine(cacheVersionPath, "version.json");
             string content = null;
             if (File.Exists(cacheVersionFile))
             {
@@ -947,10 +947,7 @@ namespace LegendaryLibraryNS
             var logger = LogManager.GetLogger();
             var cacheDirs = new List<string>
             {
-                LegendaryLibrary.Instance.GetCachePath("catalogcache"),
-                LegendaryLibrary.Instance.GetCachePath("infocache"),
-                LegendaryLibrary.Instance.GetCachePath("sdlcache"),
-                LegendaryLibrary.Instance.GetCachePath("updateinfocache"),
+                Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache")
             };
             foreach (var cacheDir in cacheDirs)
             {
@@ -971,12 +968,12 @@ namespace LegendaryLibraryNS
         public static void ClearSpecificGamesCache(List<string> gameIds)
         {
             var logger = LogManager.GetLogger();
-            var cacheDirs = new List<string>
+            var cacheDirs = new List<string>();
+
+            foreach (var gameId in gameIds)
             {
-                LegendaryLibrary.Instance.GetCachePath("infocache"),
-                LegendaryLibrary.Instance.GetCachePath("sdlcache"),
-                LegendaryLibrary.Instance.GetCachePath("updateinfocache"),
-            };
+                cacheDirs.AddMissing(Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache", gameId));
+            }
 
             foreach (var cacheDir in cacheDirs)
             {

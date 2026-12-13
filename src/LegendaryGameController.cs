@@ -755,8 +755,8 @@ namespace LegendaryLibraryNS
 
         public async Task<Dictionary<string, UpdateInfo>> CheckAllGamesUpdates()
         {
-            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("updateinfocache");
-            var cacheInfoFile = Path.Combine(cacheInfoPath, "allInstalledGames" + ".tsv");
+            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("allGames");
+            var cacheInfoFile = Path.Combine(cacheInfoPath, "gamesUpdates.tsv");
             if (!Directory.Exists(cacheInfoPath))
             {
                 Directory.CreateDirectory(cacheInfoPath);

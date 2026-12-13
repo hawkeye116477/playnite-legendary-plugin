@@ -41,7 +41,7 @@ namespace LegendaryLibraryNS
                 return;
             }
 
-            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("infocache");
+            var cacheInfoPath = LegendaryLibrary.Instance.GetCachePath("allGames");
             var cacheInfoFile = Path.Combine(cacheInfoPath, "_allEaGames.json");
             var eaGamesOnly = new List<LegendaryMetadata>();
             var correctJson = false;
