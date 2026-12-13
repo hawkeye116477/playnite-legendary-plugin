@@ -103,8 +103,9 @@ namespace LegendaryLibraryNS
                 var downloadProperties = GetDownloadProperties(installData, downloadAction, installPath);
                 installData.downloadProperties = downloadProperties;
 
-
                 var selectedDlcs = installData.downloadProperties.selectedDlcs;
+                installData.downloadProperties.selectedDlcs = null;
+                downloadTasks.Add(installData);
                 if (selectedDlcs != null && selectedDlcs.Count > 0)
                 {
                     foreach (var selectedDlc in selectedDlcs)
@@ -122,10 +123,6 @@ namespace LegendaryLibraryNS
                         downloadTasks.Add(dlcInstallData);
                     }
                 }
-
-                installData.extraContentAvailable = null;
-                installData.downloadProperties.selectedDlcs = null;
-                downloadTasks.Add(installData);
             }
 
             if (downloadTasks.Count > 0)
