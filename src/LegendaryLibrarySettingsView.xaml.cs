@@ -507,7 +507,7 @@ namespace LegendaryLibraryNS
             if (result == MessageBoxResult.Yes)
             {
                 await Cli.Wrap(LegendaryLauncher.ClientExecPath)
-                         .WithArguments(new[] { "list", "-T", "--force-refresh" })
+                         .WithArguments(new[] { "-A", "120", "list", "-T", "--force-refresh" })
                          .WithEnvironmentVariables(LegendaryLauncher.GetDefaultEnvironmentVariables())
                          .AddCommandToLog()
                          .WithValidation(CommandResultValidation.None)

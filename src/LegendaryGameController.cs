@@ -798,7 +798,7 @@ namespace LegendaryLibraryNS
             if (!correctJson)
             {
                 var cmd = await Cli.Wrap(LegendaryLauncher.ClientExecPath)
-                                     .WithArguments(new[] { "list-installed", "--check-updates", "--tsv" })
+                                     .WithArguments(new[] { "-A", "120", "list-installed", "--check-updates", "--tsv" })
                                      .WithEnvironmentVariables(LegendaryLauncher.GetDefaultEnvironmentVariables())
                                      .AddCommandToLog()
                                      .WithValidation(CommandResultValidation.None)

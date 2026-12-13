@@ -75,7 +75,7 @@ namespace LegendaryLibraryNS
             if (!correctJson)
             {
                 var result = await Cli.Wrap(LegendaryLauncher.ClientExecPath)
-                                      .WithArguments(new[] { "list", "-T", "--json", "--force-refresh" })
+                                      .WithArguments(new[] { "-A", "120", "list", "-T", "--json", "--force-refresh" })
                                       .WithEnvironmentVariables(LegendaryLauncher.GetDefaultEnvironmentVariables())
                                       .AddCommandToLog()
                                       .WithValidation(CommandResultValidation.None)
