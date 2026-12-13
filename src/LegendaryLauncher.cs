@@ -945,7 +945,7 @@ namespace LegendaryLibraryNS
         public static void ClearCache()
         {
             var logger = LogManager.GetLogger();
-            var cacheDir = Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache")
+            var cacheDir = Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), "cache");
             try
             {
                 if (Directory.Exists(cacheDir))
