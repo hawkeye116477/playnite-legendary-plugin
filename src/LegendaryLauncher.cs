@@ -169,6 +169,10 @@ namespace LegendaryLibraryNS
                         {
                             configPaths.Add(Path.Combine(Path.GetDirectoryName(LauncherPath), "legendaryConfig"));
                         }
+                        else
+                        {
+                            configPath = defaultConfigPath;
+                        }
                     }
                 }
                 return configPath;
