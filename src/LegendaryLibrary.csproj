@@ -167,6 +167,9 @@
     <PackageReference Include="PlayniteSDK" Version="6.19.0" />
     <PackageReference Include="UnifiedDownloadManagerApi" Version="1.0.3" />
   </ItemGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\third_party\CsvSwan\src\CsvSwan\CsvSwan.csproj" />
+  </ItemGroup>
   <Target Name="PostBuild" AfterTargets="PostBuildEvent">
     <Exec Command="python &quot;$(ProjectDir)..\make_scripts\after_build.py&quot; $(TargetDir)" />
   </Target>

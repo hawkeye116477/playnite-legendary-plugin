@@ -779,7 +779,7 @@ namespace LegendaryLibraryNS
                 {
                     using Csv tsv = Csv.FromString(content, '\t', true);
                     var checkUpdatesInfoTsv = tsv.Map<LegendaryCheckUpdatesInfo>().ToList();
-                    var cachedAppNames = new HashSet<string>(checkUpdatesInfoTsv.Select(i => i.App_name));
+                    var cachedAppNames = new HashSet<string>(checkUpdatesInfoTsv.Select(i => i.AppName));
                     if (checkUpdatesInfoTsv.Count > 0)
                     {
                         correctJson = true;
@@ -832,11 +832,11 @@ namespace LegendaryLibraryNS
                     var checkUpdatesInfoTsv = tsv.Map<LegendaryCheckUpdatesInfo>().ToList();
                     foreach (var gameUpdateInfo in checkUpdatesInfoTsv)
                     {
-                        if (gameUpdateInfo.Update_available == false)
+                        if (gameUpdateInfo.UpdateAvailable == false)
                         {
                             continue;
                         }
-                        var gameId = gameUpdateInfo.App_name;
+                        var gameId = gameUpdateInfo.AppName;
                         var gameSettings = LegendaryGameSettingsView.LoadGameSettings(gameId);
                         var canUpdate = true;
                         if (gameSettings.DisableGameVersionCheck == true)
@@ -852,12 +852,12 @@ namespace LegendaryLibraryNS
                         {
                             var updateInfo = new UpdateInfo
                             {
-                                Version = gameUpdateInfo.Available_version,
-                                Title = gameUpdateInfo.App_title,
+                                Version = gameUpdateInfo.AvailableVersion,
+                                Title = gameUpdateInfo.AppTitle,
                                 Download_size = resultUpdateSizes.Download_size,
                                 Disk_size = resultUpdateSizes.Disk_size,
-                                Install_path = gameUpdateInfo.Install_path,
-                                Old_version = gameUpdateInfo.Installed_version,
+                                Install_path = gameUpdateInfo.InstallPath,
+                                Old_version = gameUpdateInfo.InstalledVersion,
                             };
                             gamesToUpdate.Add(gameId, updateInfo);
                         }
