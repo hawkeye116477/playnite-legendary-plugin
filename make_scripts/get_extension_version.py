@@ -17,5 +17,5 @@ compiled_path = pj(src_path, "bin", "Release", "LegendaryLibrary.dll")
 
 def run():
     """Let's start"""
-    v = DotNetVersionInfo.GetVersionInfo(compiled_path).FileVersion
+    v = DotNetVersionInfo.GetVersionInfo(compiled_path).FileVersion.rsplit(".", 1)[0]
     return v
