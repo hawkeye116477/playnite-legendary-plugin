@@ -45,3 +45,8 @@ SIL.PasswordStore - https://github.com/hawkeye116477/SIL.PasswordStore
 The MIT License (MIT)
 Copyright (c) 2022 SIL International
 
+
+----------------------------------------------------------------------------------------
+CsvSwan - https://github.com/hawkeye116477/CsvSwan
+The MIT License (MIT)
+Copyright (c) 2022 SIL International
