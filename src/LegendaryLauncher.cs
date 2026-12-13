@@ -99,7 +99,7 @@ namespace LegendaryLibraryNS
                         }
                     }
                 }
-                var defaultConfigPath = Path.Combine(pluginDataPath, "legendary_config");
+                var defaultConfigPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "legendary");
                 var configPath = "";
                 var envLegendaryConfigPath = Environment.GetEnvironmentVariable("LEGENDARY_CONFIG_PATH");
                 if (!envLegendaryConfigPath.IsNullOrWhiteSpace())
@@ -118,12 +118,14 @@ namespace LegendaryLibraryNS
                 {
                     var configPaths = new List<string>
                     {
-                        Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.UserProfile), ".config", "legendary"),
                         Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), "heroic",
                         "legendaryConfig", "legendary"),
                         defaultConfigPath
                     };
-
+                    if (!string.IsNullOrWhiteSpace(LauncherPath))
+                    {
+                        configPaths.Add(Path.Combine(Path.GetDirectoryName(LauncherPath), "legendaryConfig"));
+                    }
                     var loginConfigPath = "";
                     DateTime installedlastWrite = DateTime.MinValue;
                     DateTime loginLastWrite = DateTime.MinValue;
@@ -162,7 +164,11 @@ namespace LegendaryLibraryNS
                     }
                     if (configPath.IsNullOrWhiteSpace())
                     {
-                        configPath = defaultConfigPath;
+                        var playniteAPI = API.Instance;
+                        if (playniteAPI.ApplicationInfo.IsPortable)
+                        {
+                            configPaths.Add(Path.Combine(Path.GetDirectoryName(LauncherPath), "legendaryConfig"));
+                        }
                     }
                 }
                 return configPath;

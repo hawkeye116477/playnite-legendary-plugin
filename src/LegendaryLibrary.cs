@@ -1,12 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Collections.ObjectModel;
-using System.IO;
-using System.Linq;
-using System.Threading;
-using System.Threading.Tasks;
-using System.Windows;
-using CliWrap;
+﻿using CliWrap;
 using CliWrap.Buffered;
 using CommonPlugin;
 using CommonPlugin.Enums;
@@ -20,6 +12,14 @@ using Playnite.SDK.Data;
 using Playnite.SDK.Events;
 using Playnite.SDK.Models;
 using Playnite.SDK.Plugins;
+using System;
+using System.Collections.Generic;
+using System.Collections.ObjectModel;
+using System.IO;
+using System.Linq;
+using System.Threading;
+using System.Threading.Tasks;
+using System.Windows;
 using UnifiedDownloadManagerApiNS;
 using UnifiedDownloadManagerApiNS.Interfaces;
 using UnifiedDownloadManagerApiNS.Models;
@@ -393,6 +393,7 @@ namespace LegendaryLibraryNS
 
         public override async void OnApplicationStarted(OnApplicationStartedEventArgs args)
         {
+            MigrateOldLegendaryData(); // TODO: Remove in the future
             var globalSettings = GetSettings();
             if (globalSettings != null)
             {
@@ -609,7 +610,7 @@ namespace LegendaryLibraryNS
                                 var gamesToUpdate = new Dictionary<string, UpdateInfo>();
                                 var updateCheckProgressOptions =
                                     new GlobalProgressOptions(LocalizationManager.Instance.GetString(LOC.CommonCheckingForUpdates), false)
-                                        { IsIndeterminate = true };
+                                    { IsIndeterminate = true };
                                 PlayniteApi.Dialogs.ActivateGlobalProgress(
                                     async a =>
                                     {
@@ -664,7 +665,7 @@ namespace LegendaryLibraryNS
                                         new GlobalProgressOptions(
                                                 LocalizationManager.Instance.GetString(LOC.CommonImportingGame,
                                                     new Dictionary<string, IFluentType> { ["gameTitle"] = (FluentString)game.Name }), false)
-                                            { IsIndeterminate = true };
+                                        { IsIndeterminate = true };
                                     PlayniteApi.Dialogs.ActivateGlobalProgress(async a =>
                                     {
                                         var importCmd = await Cli.Wrap(LegendaryLauncher.ClientExecPath)
@@ -847,7 +848,8 @@ namespace LegendaryLibraryNS
                                     var installProperties = new DownloadProperties { downloadAction = DownloadAction.Install };
                                     installData.Add(new DownloadManagerData.Download
                                     {
-                                        gameID = notInstalledLegendaryGame.GameId, name = notInstalledLegendaryGame.Name,
+                                        gameID = notInstalledLegendaryGame.GameId,
+                                        name = notInstalledLegendaryGame.Name,
                                         downloadProperties = installProperties
                                     });
                                 }
@@ -877,7 +879,7 @@ namespace LegendaryLibraryNS
                             {
                                 var installProperties = new DownloadProperties { downloadAction = DownloadAction.Repair };
                                 installData.Add(new DownloadManagerData.Download
-                                    { gameID = game.GameId, name = game.Name, downloadProperties = installProperties });
+                                { gameID = game.GameId, name = game.Name, downloadProperties = installProperties });
                             }
 
                             window.DataContext = installData;
@@ -928,7 +930,7 @@ namespace LegendaryLibraryNS
                     var legendaryUpdateController = new LegendaryUpdateController();
                     var updateCheckProgressOptions =
                         new GlobalProgressOptions(LocalizationManager.Instance.GetString(LOC.CommonCheckingForUpdates), false)
-                            { IsIndeterminate = true };
+                        { IsIndeterminate = true };
                     PlayniteApi.Dialogs.ActivateGlobalProgress(
                         async a => { gamesUpdates = await legendaryUpdateController.CheckAllGamesUpdates(); },
                         updateCheckProgressOptions);
@@ -1002,7 +1004,7 @@ namespace LegendaryLibraryNS
                     {
                         var installProgressOptions =
                             new GlobalProgressOptions(LocalizationManager.Instance.GetString(LOC.CommonFinishingInstallation), false)
-                                { IsIndeterminate = false };
+                            { IsIndeterminate = false };
                         PlayniteApi.Dialogs.ActivateGlobalProgress(progress =>
                         {
                             progress.ProgressMaxValue = gamesToCompleteInstall.Count;
@@ -1037,6 +1039,31 @@ namespace LegendaryLibraryNS
                 typeof(LegendaryUpdater)
             };
             CommonControllerHelpers.OnControllerButtonStateChanged(args, windows);
+        }
+
+        private void MigrateOldLegendaryData()
+        {
+            var pluginDataPath = LegendaryLibrary.Instance.GetPluginUserDataPath();
+            var oldLegendaryConfigDir = Path.Combine(pluginDataPath, "legendary_config");
+            var newLegendaryConfigDir = LegendaryLauncher.ConfigPath;
+            if (oldLegendaryConfigDir != newLegendaryConfigDir && Directory.Exists(oldLegendaryConfigDir))
+            {
+                Directory.CreateDirectory(newLegendaryConfigDir);
+
+                foreach (string file in Directory.GetFiles(oldLegendaryConfigDir))
+                {
+                    File.Move(file, Path.Combine(newLegendaryConfigDir, Path.GetFileName(file)));
+                }
+
+                foreach (string directory in Directory.GetDirectories(oldLegendaryConfigDir))
+                {
+                    Directory.Move(
+                        directory,
+                        Path.Combine(newLegendaryConfigDir, Path.GetFileName(directory))
+                    );
+                }
+                logger.Info("Migration of old legendary config path completed");
+            }
         }
     }
 }
