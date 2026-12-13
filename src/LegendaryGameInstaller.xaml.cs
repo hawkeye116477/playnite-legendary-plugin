@@ -303,11 +303,6 @@ namespace LegendaryLibraryNS
                 if (manifest != null && manifest.Manifest != null && manifest.Game != null && !manifest.errorDisplayed)
                 {
                     var extraContentInfo = await LegendaryLauncher.GetExtraContentInfo(installData);
-                    if (extraContentInfo.Count > 0)
-                    {
-                        installData.extraContentAvailable = true;
-                    }
-
                     if (installData.downloadProperties.downloadAction == DownloadAction.Repair)
                     {
                         var dlcs = extraContentInfo.Where(i => i.Value.Is_dlc).ToList();

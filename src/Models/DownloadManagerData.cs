@@ -73,7 +73,6 @@ namespace LegendaryLibraryNS.Models
             }
 
             public DownloadProperties downloadProperties { get; set; } = new DownloadProperties();
-            public bool? extraContentAvailable { get; set; } = null;
         }
     }
 
