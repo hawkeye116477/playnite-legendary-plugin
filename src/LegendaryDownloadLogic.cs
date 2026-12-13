@@ -897,7 +897,11 @@ namespace LegendaryLibraryNS
             var delayMs = 100;
             var resumeFile = Path.Combine(LegendaryLauncher.ConfigPath, "tmp", gameID + ".resume");
             var repairFile = Path.Combine(LegendaryLauncher.ConfigPath, "tmp", gameID + ".repair");
-            var tempDir = Path.Combine(downloadTask.fullInstallPath, ".Downloader_temp");
+            var tempDir = "";
+            if (downloadTask.fullInstallPath != null)
+            {
+                tempDir = Path.Combine(downloadTask.fullInstallPath, ".Downloader_temp");
+            }
             if (!Directory.Exists(tempDir))
             {
                 var tempFolderName = $"{downloadTask.gameID}_PlayniteLegendaryPlugin";
