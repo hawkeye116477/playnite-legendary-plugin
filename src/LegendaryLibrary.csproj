@@ -8,7 +8,7 @@
     <Product>LegendaryLibrary</Product>
     <Description>Epic Games Store library integration with Legendary Launcher for Playnite</Description>
     <Copyright>Copyright © 2023-2026 hawkeye116477</Copyright>
-    <Version>1.18.0</Version>
+    <Version>1.19.0</Version>
     <OutputPath>bin\$(Configuration)\</OutputPath>
     <UseWPF>true</UseWPF>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
