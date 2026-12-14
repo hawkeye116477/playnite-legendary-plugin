@@ -810,7 +810,7 @@ namespace LegendaryLibraryNS
             }
         }
 
-        private void OpenNileConfigPathBtn_Click(object sender, RoutedEventArgs e)
+        private void OpenLauncherConfigPathBtn_Click(object sender, RoutedEventArgs e)
         {
             if (Directory.Exists(troubleshootingInformation.LauncherConfigPath))
             {
