@@ -214,7 +214,6 @@ namespace LegendaryLibraryNS
                     }
 
                     _heroicLegendaryPath = path;
-                    return path;
                 }
 
                 return _heroicLegendaryPath;
