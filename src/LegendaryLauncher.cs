@@ -188,28 +188,36 @@ namespace LegendaryLibraryNS
             }
         }
 
+        private static string _heroicLegendaryPath = "";
+
         public static string HeroicLegendaryPath
         {
             get
             {
-                var heroicPath = Path.GetDirectoryName(Programs.GetUnistallProgramsList()
-                                                               .FirstOrDefault(p => p.DisplayName?.StartsWith("Heroic") == true
-                                                                                    && p.Publisher == "Heroic Games Launcher")
-                                                              ?.DisplayIcon.Split(',')[0]);
-                if (heroicPath.IsNullOrEmpty())
+                if (_heroicLegendaryPath == "")
                 {
-                    heroicPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
-                        @"Programs\heroic");
+                    var heroicPath = Path.GetDirectoryName(Programs.GetUnistallProgramsList()
+                                                                   .FirstOrDefault(p => p.DisplayName?.StartsWith("Heroic") == true
+                                                                                        && p.Publisher == "Heroic Games Launcher")
+                                                                  ?.DisplayIcon.Split(',')[0]);
+                    if (heroicPath.IsNullOrEmpty())
+                    {
+                        heroicPath = Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),
+                            @"Programs\heroic");
+                    }
+
+                    var heroicResourcesBasePath = Path.Combine(@$"{heroicPath}\resources\app.asar.unpacked\build\bin");
+                    var path = Path.Combine(heroicResourcesBasePath, @"win32\");
+                    if (!Directory.Exists(path))
+                    {
+                        path = Path.Combine(heroicResourcesBasePath, @"x64\win32\");
+                    }
+
+                    _heroicLegendaryPath = path;
+                    return path;
                 }
 
-                var heroicResourcesBasePath = Path.Combine(@$"{heroicPath}\resources\app.asar.unpacked\build\bin");
-                var path = Path.Combine(heroicResourcesBasePath, @"win32\");
-                if (!Directory.Exists(path))
-                {
-                    path = Path.Combine(heroicResourcesBasePath, @"x64\win32\");
-                }
-
-                return path;
+                return _heroicLegendaryPath;
             }
         }
 
