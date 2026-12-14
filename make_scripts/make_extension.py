@@ -93,13 +93,12 @@ if os.path.exists(extFile):
         installerManifest["Packages"] = []
 
     sdkVersion = ""
-    namespaces = {'msbuild': 'http://schemas.microsoft.com/developer/msbuild/2003'}
     LegendaryProj = ET.parse(pj(mainPath, "src", "LegendaryLibrary.csproj"))
     LegendaryProj_root = LegendaryProj.getroot()
     
-    for child in LegendaryProj_root.findall(".//msbuild:PackageReference", namespaces):
+    for child in LegendaryProj_root.findall(".//PackageReference"):
         if child.get("Include") == "PlayniteSDK":
-            sdkVersion = child.find('msbuild:Version', namespaces).text
+            sdkVersion = child.get('Version')
 
     if newVersion == "true":
         installerManifest["Packages"].insert(0, {
