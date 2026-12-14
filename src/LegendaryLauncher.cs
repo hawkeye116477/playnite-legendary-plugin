@@ -380,6 +380,7 @@ namespace LegendaryLibraryNS
                 var cmd = new ProcessStartInfo
                 {
                     FileName = "cmd",
+                    WorkingDirectory = Path.GetDirectoryName(ClientExecPath),
                     Arguments = $"/K \"{ClientExecPath}\" -h"
                 };
                 ProcessStarterExtensions.StartProcess(cmd, GetDefaultEnvironmentVariables());
