@@ -167,7 +167,14 @@ namespace LegendaryLibraryNS
                         var playniteAPI = API.Instance;
                         if (playniteAPI.ApplicationInfo.IsPortable)
                         {
-                            configPaths.Add(Path.Combine(Path.GetDirectoryName(LauncherPath), "legendaryConfig"));
+                            if (!string.IsNullOrWhiteSpace(LauncherPath))
+                            {
+                                configPath = Path.Combine(Path.GetDirectoryName(LauncherPath), "legendaryConfig");
+                            }
+                            else
+                            {
+                                configPath = Path.Combine(pluginDataPath, "legendaryConfig");
+                            }  
                         }
                         else
                         {
