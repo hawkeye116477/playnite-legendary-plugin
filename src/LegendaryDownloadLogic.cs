@@ -629,13 +629,13 @@ namespace LegendaryLibraryNS
                             var elapsedMatch = Regex.Match(stdErr.Text, @"Running for (\d\d:\d\d:\d\d)");
                             if (elapsedMatch.Length >= 2)
                             {
-                                wantedUnifiedTask.elapsed = TimeSpan.Parse(elapsedMatch.Groups[1].Value);
+                                wantedUnifiedTask.elapsed = elapsedMatch.Groups[1].Value.ToTimeSpan();
                             }
 
                             var ETAMatch = Regex.Match(stdErr.Text, @"ETA: (\d\d:\d\d:\d\d)");
                             if (ETAMatch.Length >= 2)
                             {
-                                wantedUnifiedTask.eta = TimeSpan.Parse(ETAMatch.Groups[1].Value);
+                                wantedUnifiedTask.eta = ETAMatch.Groups[1].Value.ToTimeSpan();
                             }
 
                             var downloadedMatch = Regex.Match(stdErr.Text, @"Downloaded: (\S+) (\wiB)");

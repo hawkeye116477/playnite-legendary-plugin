@@ -86,6 +86,7 @@
     <Compile Include="..\third_party\playnite-common-plugin\src\ProcessStarterExtensions.cs" Link="Shared\ProcessStarterExtensions.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\RelativePath.cs" Link="Shared\RelativePath.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\RetryHandler.cs" Link="Shared\RetryHandler.cs" />
+    <Compile Include="..\third_party\playnite-common-plugin\src\TimeSpanExtensions.cs" Link="Shared\TimeSpanExtensions.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\Enums\ClearCacheTime.cs" Link="Shared\Enums\ClearCacheTime.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\Enums\CloudSyncAction.cs" Link="Shared\Enums\CloudSyncAction.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\Enums\DownloadAction.cs" Link="Shared\Enums\DownloadAction.cs" />
