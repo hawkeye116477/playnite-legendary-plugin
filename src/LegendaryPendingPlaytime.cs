@@ -6,6 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Linq;
+using System.Text;
 using System.Threading.Tasks;
 
 
@@ -31,11 +32,16 @@ namespace LegendaryLibraryNS
             var dataFile = Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath(), $"pendingPlaytime.json");
             if (File.Exists(dataFile))
             {
-                if (Serialization.TryFromJson(FileSystem.ReadFileAsStringSafe(dataFile), out PendingPlaytimeData savedPendingPlaytime))
+                var content = FileSystem.ReadFileAsStringSafe(dataFile);
+                if (!content.IsNullOrWhiteSpace())
                 {
-                    if (savedPendingPlaytime != null)
+                    var jsonContent = Convert.FromBase64String(content);
+                    if (Serialization.TryFromJson(Encoding.UTF8.GetString(jsonContent), out PendingPlaytimeData savedPendingPlaytime))
                     {
-                        pendingPlaytimeData = savedPendingPlaytime;
+                        if (savedPendingPlaytime != null)
+                        {
+                            pendingPlaytimeData = savedPendingPlaytime;
+                        }
                     }
                 }
             }
@@ -44,8 +50,11 @@ namespace LegendaryLibraryNS
 
         public static void SavePendingPlaytime(PendingPlaytimeData pendingPlaytimeData)
         {
-            var commonHelpers = LegendaryLibrary.Instance.commonHelpers;
-            commonHelpers.SaveJsonSettingsToFile(pendingPlaytimeData, Path.Combine(LegendaryLibrary.Instance.GetPluginUserDataPath()), "pendingPlaytime");
+            var bytes = Encoding.UTF8.GetBytes(Serialization.ToJson(pendingPlaytimeData));
+            var data = Convert.ToBase64String(bytes);
+            var path = LegendaryLibrary.Instance.GetPluginUserDataPath();
+            Directory.CreateDirectory(path);
+            File.WriteAllText(Path.Combine(path, "pendingPlaytime.json"), data);
         }
 
         public static async Task UploadPendingPlaytime()
