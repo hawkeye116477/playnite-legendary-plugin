@@ -63,9 +63,10 @@ namespace LegendaryLibraryNS
             LegendaryCloud.SyncGameSaves(Game, CloudSyncAction.Download);
         }
 
-        public void OnGameClosed(double sessionLength)
+        public async Task OnGameClosed(double sessionLength)
         {
             LegendaryCloud.SyncGameSaves(Game, CloudSyncAction.Upload);
+            await LegendaryPendingPlaytime.UploadPendingPlaytime();
             var playtimeSyncEnabled = false;
             if (playniteAPI.ApplicationSettings.PlaytimeImportMode != PlaytimeImportMode.Never)
             {
@@ -83,7 +84,7 @@ namespace LegendaryLibraryNS
                 var totalSeconds = sessionLength;
                 var startTime = now.AddSeconds(-totalSeconds);
                 var clientApi = new EpicAccountClient(playniteAPI);
-                clientApi.UploadPlaytime(startTime, now, Game);
+                clientApi.UploadPlaytime(startTime, now, Game.GameId, Game.Name);
             }
         }
 
@@ -339,7 +340,7 @@ namespace LegendaryLibraryNS
                     {
                         var playTimeS = playTimeMs / 1000;
                         InvokeOnStopped(new GameStoppedEventArgs(playTimeS));
-                        OnGameClosed(playTimeS);
+                        await OnGameClosed(playTimeS);
                         return;
                     }
 
@@ -350,7 +351,7 @@ namespace LegendaryLibraryNS
                         {
                             var playTimeS = playTimeMs / 1000;
                             InvokeOnStopped(new GameStoppedEventArgs(playTimeS));
-                            OnGameClosed(playTimeS);
+                            await OnGameClosed(playTimeS);
                             return;
                         }
                     }

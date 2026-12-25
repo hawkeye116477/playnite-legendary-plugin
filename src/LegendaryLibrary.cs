@@ -34,6 +34,7 @@ namespace LegendaryLibraryNS
         public CommonHelpers commonHelpers { get; set; }
         public IUnifiedDownloadLogic UnifiedDownloadLogic { get; set; }
         public DownloadManagerData pluginDownloadData { get; set; }
+        public bool uploadPendingPlaytimeActive { get; set; }
 
 
         public LegendaryLibrary(IPlayniteAPI api) : base(
@@ -394,6 +395,8 @@ namespace LegendaryLibraryNS
         public override async void OnApplicationStarted(OnApplicationStartedEventArgs args)
         {
             MigrateOldLegendaryData(); // TODO: Remove in the future
+
+            await LegendaryPendingPlaytime.UploadPendingPlaytime();
             var globalSettings = GetSettings();
             if (globalSettings != null)
             {

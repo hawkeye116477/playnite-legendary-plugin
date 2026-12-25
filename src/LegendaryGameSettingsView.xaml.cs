@@ -96,7 +96,6 @@ namespace LegendaryLibraryNS
             {
                 newGameSettings.InstallPrerequisites = true;
             }
-
             return newGameSettings;
         }
 
