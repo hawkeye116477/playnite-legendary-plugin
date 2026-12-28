@@ -83,6 +83,9 @@
     <Compile Include="..\third_party\playnite-common-plugin\src\NumericInput.xaml.cs" Link="Shared\NumericInput.xaml.cs">
       <DependentUpon>NumericInput.xaml</DependentUpon>
     </Compile>
+    <Compile Include="..\third_party\playnite-common-plugin\src\PendingPlaytime.cs">
+      <Link>Shared\PendingPlaytime.cs</Link>
+    </Compile>
     <Compile Include="..\third_party\playnite-common-plugin\src\ProcessStarterExtensions.cs" Link="Shared\ProcessStarterExtensions.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\RelativePath.cs" Link="Shared\RelativePath.cs" />
     <Compile Include="..\third_party\playnite-common-plugin\src\RetryHandler.cs" Link="Shared\RetryHandler.cs" />

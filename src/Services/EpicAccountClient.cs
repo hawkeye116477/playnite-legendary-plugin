@@ -51,11 +51,11 @@ namespace LegendaryLibraryNS.Services
         private readonly string libraryItemsUrl = @"";
         private const string authEncodedString = "MzRhMDJjZjhmNDQxNGUyOWIxNTkyMTg3NmRhMzZmOWE6ZGFhZmJjY2M3Mzc3NDUwMzlkZmZlNTNkOTRmYzc2Y2Y=";
 
-        private const string userAgent =
+        public const string userAgent =
             @"Mozilla/5.0 (Windows NT 10.0; Win64; x64) EpicGamesLauncher/18.9.0-45233261+++Portal+Release-Live";
 
-        public static readonly RetryHandler retryHandler = new RetryHandler(new HttpClientHandler());
-        public static readonly HttpClient httpClient = new HttpClient(retryHandler);
+        public static readonly RetryHandler retryHandler = new(new HttpClientHandler());
+        public static readonly HttpClient httpClient = new(retryHandler);
 
         public EpicAccountClient(IPlayniteAPI api)
         {
@@ -434,85 +434,6 @@ namespace LegendaryLibraryNS.Services
             }
 
             return null;
-        }
-
-        public bool UploadPlaytime(DateTime startTime, DateTime endTime, string gameId, string gameTitle)
-        {
-            var globalProgressOptions =
-                new GlobalProgressOptions(
-                    LocalizationManager.Instance.GetString(LOC.CommonUploadingPlaytime,
-                        new Dictionary<string, IFluentType> { ["gameTitle"] = (FluentString)gameTitle }), false);
-            bool canUploadPlaytime = false;
-            api.Dialogs.ActivateGlobalProgress(async a =>
-            {
-                a.IsIndeterminate = true;
-                var userLoggedIn = await GetIsUserLoggedIn();
-                if (userLoggedIn)
-                {
-                    var userData = LoadTokens();
-                    if (userData != null)
-                    {
-                        var uri =
-                            $"https://library-service.live.use1a.on.epicgames.com/library/api/public/playtime/account/{userData.account_id}";
-                        var playtimePayload = new PlaytimePayload
-                        {
-                            artifactId = gameId,
-                            machineId = Helpers.GetMachineGuid(),
-                        };
-                        var now = DateTime.UtcNow;
-                        playtimePayload.endTime = endTime;
-                        playtimePayload.startTime = startTime;
-                        var playtimeJson = Serialization.ToJson(playtimePayload);
-                        var content = new StringContent(playtimeJson, Encoding.UTF8, "application/json");
-                        var request = new HttpRequestMessage(HttpMethod.Put, uri)
-                        {
-                            Content = content
-                        };
-                        request.Headers.Add("User-Agent", userAgent);
-                        request.Headers.Add("Authorization", userData.token_type + " " + userData.access_token);
-                        try
-                        {
-                            using var response = await httpClient.SendAsync(request);
-                            response.EnsureSuccessStatusCode();
-                            canUploadPlaytime = true;
-                        }
-                        catch (Exception ex)
-                        {
-                            api.Dialogs.ShowErrorMessage(LocalizationManager.Instance.GetString(LOC.CommonUploadPlaytimeError,
-                                new Dictionary<string, IFluentType> { ["gameTitle"] = (FluentString)gameTitle }));
-                            logger.Error(ex, "An error occured during uploading playtime to the cloud.");
-                        }
-                    }
-                }
-                else
-                {
-                    logger.Error("Can't upload playtime, because user is not authenticated.");
-                    api.Dialogs.ShowErrorMessage(LocalizationManager.Instance.GetString(LOC.ThirdPartyEpicNotLoggedInError));
-                }
-                if (!canUploadPlaytime)
-                {
-                    var pendingPlaytimeData = LegendaryPendingPlaytime.LoadPendingPlaytime();
-                    pendingPlaytimeData.Sessions ??= new();
-                    if (!pendingPlaytimeData.Sessions.ContainsKey(gameId))
-                    {
-                        pendingPlaytimeData.Sessions.Add(gameId, new List<PendingSession>());
-                    }
-                    var currentGameSessions = pendingPlaytimeData.Sessions[gameId];
-                    var session = new PendingSession
-                    {
-                        EndTime = endTime,
-                        StartTime = startTime
-                    };
-                    currentGameSessions.AddMissing(session);
-                    pendingPlaytimeData.Games ??= new();
-                    if (!pendingPlaytimeData.Games.ContainsKey(gameId))
-                    {
-                        pendingPlaytimeData.Games.Add(gameId, gameTitle);
-                    }
-                    LegendaryPendingPlaytime.SavePendingPlaytime(pendingPlaytimeData);
-                }
-            }, globalProgressOptions);
-            return canUploadPlaytime;
         }
     }
 }

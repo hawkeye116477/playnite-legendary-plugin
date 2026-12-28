@@ -83,8 +83,8 @@ namespace LegendaryLibraryNS
                 var now = DateTime.UtcNow;
                 var totalSeconds = sessionLength;
                 var startTime = now.AddSeconds(-totalSeconds);
-                var clientApi = new EpicAccountClient(playniteAPI);
-                clientApi.UploadPlaytime(startTime, now, Game.GameId, Game.Name);
+                var cloudApi = new LegendaryCloud();
+                cloudApi.UploadPlaytime(startTime, now, Game.GameId, Game.Name);
             }
         }
 

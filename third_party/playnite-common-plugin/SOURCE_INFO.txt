@@ -1,2 +1,2 @@
 Source: https://github.com/hawkeye116477/playnite-common-plugin.git
-Commit: c8a4d4dd1b9800f08f4fe5214021f428318301bb
+Commit: fe0f6a0a3fe8ad2797d76cbf513f2572eba01980
