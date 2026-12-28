@@ -1,6 +1,5 @@
 en-US
 es-ES
-it-IT
 ja-JP
 pl-PL
 pt-BR
