@@ -1,5 +1,13 @@
 AddonId: LegendaryLibrary
 Packages:
+  - Version: 1.19.3
+    RequiredApiVersion: 6.19.0
+    ReleaseDate: 2026-12-28
+    PackageUrl: https://github.com/hawkeye116477/playnite-legendary-plugin/releases/download/1.19.3/LegendaryLibrary_1_19_3.pext
+    Changelog:
+      - Tweaked uploading playtime
+      - Removed Italian language due to inactivity of translator. Please go to Crowdin
+        if you want to help translating
   - Version: 1.19.2
     RequiredApiVersion: 6.19.0
     ReleaseDate: 2026-12-25
