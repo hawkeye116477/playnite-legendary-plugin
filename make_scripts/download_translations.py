@@ -35,6 +35,7 @@ url = download_info['data']['url']
 
 os.chdir(main_path)
 
+needed_files = []
 with tempfile.TemporaryDirectory() as tmpdirname:
     with open(pj(tmpdirname, 'temp.zip'), 'wb') as file:
         file.write(request(url))
@@ -63,6 +64,43 @@ with tempfile.TemporaryDirectory() as tmpdirname:
                 elif "common" in filename:
                     destination_path = pj(main_path, "third_party", "CommonLocalization", relative_path)
                 if destination_path != "":
+                    if filename not in needed_files:
+                        needed_files.append(filename)
                     if not os.path.exists(destination_path):
                         os.makedirs(destination_path)
                     shutil.copy(full_file_path, destination_path)
+
+# Update active languages
+translated_languages = {}
+files = client.source_files.with_fetch_all().list_files()
+file_ids = []
+for item in files["data"]:
+    file = item["data"]
+
+    if file["name"] in needed_files:
+        file_ids.append(file["id"])
+
+for file_id in file_ids:
+    progress = client.translation_status.with_fetch_all().get_file_progress(file_id)
+    for item in progress["data"]:
+        data = item["data"]
+        locale = data['language']['locale']
+        if locale not in translated_languages:
+            translated_languages[locale] = {
+                "total": 0,
+                "translated": 0
+            }
+        translated_languages[locale]["total"] += data["phrases"]["total"]
+        translated_languages[locale]["translated"] += data["phrases"]["translated"]
+
+active_languages = []
+for locale, data in translated_languages.items():
+    percent = (data["translated"] / data["total"]) * 100
+    if percent > 0:
+        print(f"{locale}: Translated {data["translated"]}/{data["total"]} ({percent:.2f}%)")
+    if percent >= 75:
+        active_languages.append(locale)
+
+with open(pj(script_path, "config", "activeLanguages.txt"), 'w', encoding='utf-8') as active_languages_txt:
+    for active_language in active_languages:
+        active_languages_txt.write(f"{active_language}\n")

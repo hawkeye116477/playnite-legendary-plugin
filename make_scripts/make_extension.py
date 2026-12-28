@@ -46,11 +46,12 @@ else:
     shutil.rmtree(releasesPath)
 
 # Remove inactive (not enough translated) languages
-active_languages = {}
+active_languages = []
 with open(pj(scriptPath, "config", "activeLanguages.txt"), "r", encoding="utf-8") as active_languages_content:
     for line in active_languages_content:
         if line := line.strip():
-            active_languages[line] = ""
+            active_languages.append(line)
+active_languages.append("en-US")
 for root, dirs, files in os.walk(pj(compiledPath, "Localization")):
     for folder in list(dirs):
         if not any(substring in folder for substring in active_languages):
