@@ -22,7 +22,7 @@ jobs:
 
     - name: Download translations from Crowdin
       run: |
-        python3 ./make_scripts/download_translations.py
+        python3 ./make_scripts/download_translations_start.py
       env:
         crowdin_project_id: ${{ vars.CROWDIN_PROJECT_ID }}
         crowdin_token: ${{ secrets.CROWDIN_TOKEN }}

@@ -20,6 +20,9 @@ src_path = pj(main_path, "src")
 if os.path.exists(pj(third_party_path, "PlayniteExtensions")):
     shutil.rmtree(pj(third_party_path, "PlayniteExtensions"))
 
+if os.path.exists(pj(third_party_path, "playnite-common-plugin")):
+    shutil.rmtree(pj(third_party_path, "playnite-common-plugin"))
+
 legendary_csproj = ET.parse(pj(src_path, "LegendaryLibrary.csproj"))
 for child in legendary_csproj.getroot():
     if child.tag == f"ItemGroup":
@@ -35,6 +38,12 @@ for child in legendary_csproj.getroot():
 
 shutil.copy(pj(main_path, "..", "PlayniteExtensions", "LICENSE.md"), pj(third_party_path, "PlayniteExtensions", "LICENSE.md"))
 shutil.copy(pj(main_path, "..", "PlayniteExtensions", "PlayniteRepo", "LICENSE.md"), pj(third_party_path, "PlayniteExtensions", "PlayniteRepo", "LICENSE.md"))
+
+make_scripts = ["download_translations.py"]
+os.makedirs(pj(third_party_path, "playnite-common-plugin", "make_scripts"))
+for make_script in make_scripts:
+    shutil.copy(pj(main_path, "..", "playnite-common-plugin", "make_scripts", make_script), pj(third_party_path, "playnite-common-plugin", "make_scripts", make_script))
+
 
 with open(pj(third_party_path, "PlayniteExtensions", "SOURCE_INFO.txt"), "w", encoding="utf-8") as source_info:
     git_repo = git.Repo(pj(main_path, "..", "PlayniteExtensions"), search_parent_directories=True)
