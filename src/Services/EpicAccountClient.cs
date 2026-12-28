@@ -436,7 +436,7 @@ namespace LegendaryLibraryNS.Services
             return null;
         }
 
-        public bool UploadPlaytime(DateTime startTime, DateTime endTime, string gameId, string gameTitle, int attempts = 3)
+        public bool UploadPlaytime(DateTime startTime, DateTime endTime, string gameId, string gameTitle)
         {
             var globalProgressOptions =
                 new GlobalProgressOptions(
@@ -493,7 +493,10 @@ namespace LegendaryLibraryNS.Services
                 {
                     var pendingPlaytimeData = LegendaryPendingPlaytime.LoadPendingPlaytime();
                     pendingPlaytimeData.Sessions ??= new();
-                    pendingPlaytimeData.Sessions[gameId] ??= new();
+                    if (!pendingPlaytimeData.Sessions.ContainsKey(gameId))
+                    {
+                        pendingPlaytimeData.Sessions.Add(gameId, new List<PendingSession>());
+                    }
                     var currentGameSessions = pendingPlaytimeData.Sessions[gameId];
                     var session = new PendingSession
                     {
@@ -501,6 +504,7 @@ namespace LegendaryLibraryNS.Services
                         StartTime = startTime
                     };
                     currentGameSessions.AddMissing(session);
+                    pendingPlaytimeData.Games ??= new();
                     if (!pendingPlaytimeData.Games.ContainsKey(gameId))
                     {
                         pendingPlaytimeData.Games.Add(gameId, gameTitle);
